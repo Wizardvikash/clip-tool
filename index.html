@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clip Tool — Video Se Viral Clip Banao, Free</title>
+<meta name="description" content="Free clipping tool: long video upload karo, best clip auto milega, vertical 9:16 editing, caption text, download aur caption/description/hashtags taiyaar.">
+<meta name="theme-color" content="#7c3aed">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f0a1e;color:#f3f0ff;min-height:100vh;padding:14px}
+  .wrap{max-width:980px;margin:0 auto}
+  header{text-align:center;padding:18px 8px 8px}
+  h1{font-size:clamp(28px,6vw,44px);letter-spacing:.5px;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:#c4b5fd;margin-top:6px;font-size:15px}
+  .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .step{background:#1e1540;border:1px solid #3b2a6e;border-radius:999px;padding:7px 14px;font-size:13px;color:#ddd6fe}
+  .card{background:#17102e;border:1px solid #33235f;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .card h2{font-size:18px;margin-bottom:10px;color:#fbbf24}
+  .drop{border:2px dashed #7c3aed;border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;background:#1c1238;transition:.2s}
+  .drop:hover,.drop.over{background:#261852;border-color:#f59e0b}
+  .drop .big{font-size:40px}
+  .drop p{margin-top:8px;color:#ddd6fe}
+  .drop small{color:#a78bfa}
+  input[type=file]{display:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  video#src{width:100%;border-radius:12px;background:#000;max-height:340px}
+  canvas#cv{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:12px;background:#000;display:block;margin:0 auto;border:2px solid #3b2a6e}
+  label{display:block;font-size:13px;color:#c4b5fd;margin:12px 0 5px}
+  input[type=text],textarea,select{width:100%;background:#0f0a1e;border:1px solid #3b2a6e;color:#fff;border-radius:10px;padding:11px;font-size:15px}
+  textarea{min-height:84px;resize:vertical;line-height:1.45}
+  input[type=range]{width:100%;accent-color:#f59e0b;height:28px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row>*{flex:1}
+  button{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:#7c3aed;transition:.15s}
+  button:hover{filter:brightness(1.15)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-main{background:linear-gradient(90deg,#f59e0b,#ec4899);font-size:17px;width:100%;padding:16px}
+  .btn-green{background:#059669}
+  .btn-ghost{background:#2a1b52;border:1px solid #4c3485}
+  .clipbtn{background:#241647;border:1px solid #4c3485;text-align:left;font-weight:600;line-height:1.4}
+  .clipbtn.active{border-color:#f59e0b;background:#3a2360}
+  .clipbtn small{color:#fbbf24;display:block}
+  #status{margin-top:12px;background:#0f0a1e;border:1px solid #33235f;border-radius:10px;padding:11px;font-size:14px;color:#ddd6fe;min-height:44px;line-height:1.5}
+  .prog{height:10px;background:#241647;border-radius:999px;overflow:hidden;margin-top:10px;display:none}
+  .prog>div{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899);transition:width .3s}
+  .time{font-variant-numeric:tabular-nums;color:#fbbf24;font-weight:700}
+  .note{font-size:13px;color:#a78bfa;line-height:1.6;margin-top:10px}
+  .copywrap{position:relative}
+  .copywrap button{position:absolute;right:8px;top:8px;padding:7px 12px;font-size:13px}
+  footer{text-align:center;color:#8b7bb8;font-size:13px;padding:18px 8px 30px;line-height:1.7}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>✂️ CLIP TOOL</h1>
+    <p class="sub">Long video se viral clip — bilkul free, bina login, video phone se bahar nahi jata</p>
+    <div class="steps">
+      <span class="step">1️⃣ Video upload karo</span>
+      <span class="step">2️⃣ Best clip auto milega</span>
+      <span class="step">3️⃣ Editing + caption lagao</span>
+      <span class="step">4️⃣ Download + copy caption</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>📤 1. Video Upload Karo</h2>
+    <div class="drop" id="drop">
+      <div class="big">🎬</div>
+      <p><b>Yaha tap karke video chuno</b> ya video yaha kheench kar chhodo</p>
+      <small>MP4 / WebM / MOV — apna ya permission wala video hi use karo</small>
+    </div>
+    <input type="file" id="file" accept="video/*">
+    <div id="status">Video chuno, best clip main khud dhoondh dunga. 🔍</div>
+    <div class="prog" id="prog"><div id="progbar"></div></div>
+  </section>
+
+  <section class="card hidden" id="editCard">
+    <h2>🔥 2. Best Clip Chuno Aur Editing Karo</h2>
+    <div class="grid">
+      <div>
+        <label>Asli video</label>
+        <video id="src" controls playsinline></video>
+        <label>Clip kitna lamba ho?</label>
+        <select id="dur">
+          <option value="15">15 second</option>
+          <option value="30" selected>30 second</option>
+          <option value="45">45 second</option>
+          <option value="60">60 second</option>
+        </select>
+        <button class="btn-ghost" id="autoBtn" style="width:100%;margin-top:10px">🔍 Best Clip Auto Dhoondho</button>
+        <label>Auto mile hue best clip (tap karke chuno)</label>
+        <div id="clips" class="row" style="flex-direction:column"></div>
+        <label>Clip kaha se shuru ho — <span class="time" id="startLabel">0:00</span> <span style="color:#8b7bb8">(slider ghumakar khud bhi badal sakte ho)</span></label>
+        <input type="range" id="start" min="0" max="0" step="0.1" value="0">
+        <div class="row">
+          <div>
+            <label>Speed</label>
+            <select id="speed">
+              <option value="0.75">0.75x slow</option>
+              <option value="1" selected>1x normal</option>
+              <option value="1.25">1.25x tez</option>
+              <option value="1.5">1.5x bahut tez</option>
+            </select>
+          </div>
+          <div>
+            <label>Filter</label>
+            <select id="filter">
+              <option value="none" selected>Normal</option>
+              <option value="vivid">Rang tez ✨</option>
+              <option value="warm">Garam look 🌅</option>
+              <option value="bw">Black &amp; White</option>
+            </select>
+          </div>
+        </div>
+        <label>Roshni (brightness)</label>
+        <input type="range" id="bright" min="60" max="140" value="100">
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#ddd6fe">
+          <input type="checkbox" id="mute" style="width:18px;height:18px;accent-color:#f59e0b"> Awaaz band karo (mute)
+        </label>
+      </div>
+      <div>
+        <label>Vertical preview (9:16) — aisa hi download hoga</label>
+        <canvas id="cv" width="720" height="1280"></canvas>
+        <label>Upar bada hook text (video par dikhega)</label>
+        <input type="text" id="hook" placeholder="Jaise: RUKO! Ye dekho 😱" maxlength="60">
+        <label>Neeche caption text</label>
+        <input type="text" id="captext" placeholder="Jaise: Poora video channel par hai 👇" maxlength="80">
+        <label>Text size</label>
+        <input type="range" id="textsize" min="28" max="72" value="46">
+        <div class="row" style="margin-top:12px">
+          <button class="btn-ghost" id="previewBtn">▶️ Clip Dekho</button>
+        </div>
+        <button class="btn-main" id="dlBtn" style="margin-top:10px">⬇️ Clip Download Karo</button>
+        <p class="note">Download bante time clip chalta rahega, utna hi time lagega jitna clip lamba hai. Page band mat karna. Chrome browser mein sabse achha chalta hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📝 3. Caption, Description Aur Hashtags — Taiyaar</h2>
+    <div class="row">
+      <div>
+        <label>Video kis baare mein hai? (topic likho)</label>
+        <input type="text" id="topic" placeholder="Jaise: Scout live record, funny moment, gaana...">
+      </div>
+      <div>
+        <label>Category</label>
+        <select id="niche">
+          <option value="trend">🔥 Trend / Viral</option>
+          <option value="funny">😂 Funny / Comedy</option>
+          <option value="gaming">🎮 Gaming</option>
+          <option value="music">🎵 Gaana / Music</option>
+          <option value="motivation">💪 Motivation</option>
+          <option value="news">📰 Khabar / News</option>
+          <option value="food">🍔 Khana / Food</option>
+          <option value="travel">✈️ Travel / Ghumna</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-main" id="genBtn" style="margin-top:14px">✨ Caption Banao</button>
+
+    <label>Caption (copy karke lagao)</label>
+    <div class="copywrap"><textarea id="outCaption" readonly placeholder="Upar topic likhkar Caption Banao dabao"></textarea><button data-copy="outCaption">📋 Copy</button></div>
+    <label>Description</label>
+    <div class="copywrap"><textarea id="outDesc" readonly></textarea><button data-copy="outDesc">📋 Copy</button></div>
+    <label>Hashtags</label>
+    <div class="copywrap"><textarea id="outTags" readonly style="min-height:60px"></textarea><button data-copy="outTags">📋 Copy</button></div>
+    <button class="btn-ghost" id="againBtn" style="width:100%;margin-top:10px">🔀 Dusra Style Banao</button>
+  </section>
+
+  <footer>
+    Sab kaam tumhare phone/browser mein hota hai — video kahi upload nahi hota, paisa nahi lagta.<br>
+    Sirf apna ya permission wala video clip karo. Dusre ka video bina permission dalne se copyright strike aa sakta hai.
+  </footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const video = $("src"), cv = $("cv"), ctx = cv.getContext("2d");
+let fileName = "clip", videoDur = 0, recording = false, variant = 0;
+
+function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function setStatus(t){ $("status").textContent = t; }
+function setProg(p){ $("prog").style.display = p==null ? "none" : "block"; if(p!=null) $("progbar").style.width = p+"%"; }
+
+/* ---------- upload ---------- */
+const drop = $("drop"), fileIn = $("file");
+drop.addEventListener("click", () => fileIn.click());
+["dragover","dragenter"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", ev => { const f = ev.dataTransfer.files[0]; if(f) loadFile(f); });
+fileIn.addEventListener("change", () => { if(fileIn.files[0]) loadFile(fileIn.files[0]); });
+
+let objectUrl = null;
+function loadFile(f){
+  if(!f.type.startsWith("video/")){ setStatus("⚠️ Ye video file nahi hai. Video chuno."); return; }
+  fileName = f.name.replace(/\.[^.]+$/,"").replace(/[^\w-]+/g,"-").slice(0,40) || "clip";
+  if(objectUrl) URL.revokeObjectURL(objectUrl);
+  objectUrl = URL.createObjectURL(f);
+  video.src = objectUrl;
+  window._clipFile = f;
+  setStatus("⏳ Video khul raha hai: " + f.name);
+  video.onloadedmetadata = () => {
+    videoDur = video.duration || 0;
+    $("editCard").classList.remove("hidden");
+    const st = $("start");
+    st.max = Math.max(0, videoDur - 1); st.value = 0; updateStartLabel();
+    setStatus("✅ Video aa gaya (" + fmt(videoDur) + " lamba). Best clip dhoondh raha hu...");
+    drawFrame();
+    autoClips();
+    $("editCard").scrollIntoView({behavior:"smooth"});
+  };
+  video.onerror = () => setStatus("⚠️ Ye video browser mein nahi khula. MP4 video try karo.");
+}
+
+/* ---------- best clip auto (awaaz ki taakat se) ---------- */
+async function autoClips(){
+  const dur = +$("dur").value;
+  const box = $("clips"); box.innerHTML = "";
+  if(!videoDur){ return; }
+  if(videoDur <= dur + 1){
+    addClipBtn(0, dur, "Poora video hi clip hai");
+    selectStart(0);
+    setStatus("✅ Video chhota hai, poora hi clip banega. Editing karke download karo.");
+    return;
+  }
+  setProg(15);
+  let scores = null;
+  try{ scores = await audioScores(window._clipFile); }catch(e){ scores = null; }
+  setProg(80);
+  let picks = [];
+  if(scores && scores.length){
+    picks = bestWindows(scores, dur, 3);
+  }
+  if(!picks.length){
+    // awaaz na padh paye to beech ke hisse sujhao
+    picks = [0.25, 0.5, 0.1].map(p => ({start: Math.min(videoDur-dur, videoDur*p), why:"Sujhaya hua hissa"}));
+  }
+  picks.forEach((p,i) => addClipBtn(p.start, dur, (i===0 ? "🏆 Sabse best — " : "") + p.why));
+  selectStart(picks[0].start);
+  setProg(null);
+  setStatus("🔥 Best clip mil gaya! Neeche 3 option hain, jo pasand aaye tap karo. Phir hook text likhkar download karo.");
+}
+
+async function audioScores(file){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC || !file) return null;
+  const buf = await file.arrayBuffer();
+  const ac = new AC();
+  const audio = await ac.decodeAudioData(buf.slice(0));
+  const ch = audio.getChannelData(0);
+  const sr = audio.sampleRate, win = Math.floor(sr * 0.5); // har aadha second
+  const out = [];
+  for(let i=0; i<ch.length; i+=win){
+    let sum=0, peak=0, n=0;
+    for(let j=i; j<Math.min(i+win,ch.length); j+=16){ const v=Math.abs(ch[j]); sum+=v*v; if(v>peak)peak=v; n++; }
+    out.push(Math.sqrt(sum/Math.max(1,n))*0.7 + peak*0.3);
+  }
+  ac.close && ac.close();
+  return out; // har score = 0.5 second
+}
+
+function bestWindows(scores, dur, count){
+  const w = Math.max(2, Math.round(dur*2)); // window aadhe-second mein
+  const cands = [];
+  for(let i=0; i+w<=scores.length; i++){
+    let s=0; for(let j=i;j<i+w;j++) s+=scores[j];
+    // shuruaat tez ho to bonus — hook strong banta hai
+    let head=0; for(let j=i;j<Math.min(i+6,i+w);j++) head+=scores[j];
+    cands.push({start:i*0.5, score:s/w + head*0.06});
+  }
+  cands.sort((a,b)=>b.score-a.score);
+  const picks=[];
+  for(const c of cands){
+    if(picks.length>=count) break;
+    if(picks.some(p=>Math.abs(p.start-c.start)<dur)) continue; // alag-alag hisse
+    picks.push({start:Math.max(0,Math.min(c.start, videoDur-dur)), why:"Tez awaaz / zor-daar moment " + fmt(c.start) + " se"});
+  }
+  return picks;
+}
+
+function addClipBtn(start, dur, why){
+  const b=document.createElement("button");
+  b.className="clipbtn"; b.dataset.start=start;
+  b.innerHTML = "▶️ " + fmt(start) + " – " + fmt(Math.min(videoDur,start+dur)) + "<small>"+why+"</small>";
+  b.onclick=()=>{ selectStart(start); previewClip(); };
+  $("clips").appendChild(b);
+}
+function selectStart(s){
+  $("start").value=s; updateStartLabel();
+  document.querySelectorAll(".clipbtn").forEach(b=>b.classList.toggle("active", Math.abs(+b.dataset.start-s)<0.6));
+  if(videoDur) { video.currentTime=Math.min(s, videoDur-0.1); }
+  setTimeout(drawFrame, 120);
+}
+function updateStartLabel(){ $("startLabel").textContent = fmt(+$("start").value); }
+$("start").addEventListener("input", ()=>{ updateStartLabel(); video.currentTime=+$("start").value; drawFrame(); });
+$("dur").addEventListener("change", autoClips);
+$("autoBtn").addEventListener("click", autoClips);
+
+/* ---------- vertical canvas drawing ---------- */
+function filterCss(){
+  const b=+$("bright").value;
+  const f=$("filter").value;
+  let extra="";
+  if(f==="vivid") extra=" saturate(1.5) contrast(1.12)";
+  if(f==="warm") extra=" sepia(0.35) saturate(1.25)";
+  if(f==="bw") extra=" grayscale(1) contrast(1.1)";
+  return "brightness("+b+"%)"+extra;
+}
+function wrapText(text, maxW, font){
+  ctx.font=font;
+  const words=text.split(/\s+/), lines=[]; let line="";
+  for(const w of words){
+    const t=line?line+" "+w:w;
+    if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t;
+  }
+  if(line) lines.push(line);
+  return lines.slice(0,3);
+}
+function drawTextBlock(text, centerY, size, color){
+  if(!text.trim()) return;
+  const font="800 "+size+"px system-ui, sans-serif";
+  const lines=wrapText(text, cv.width-70, font);
+  ctx.font=font; ctx.textAlign="center"; ctx.textBaseline="middle";
+  const lh=size*1.22, top=centerY-(lines.length-1)*lh/2;
+  lines.forEach((ln,i)=>{
+    const y=top+i*lh;
+    ctx.lineWidth=Math.max(6,size/7); ctx.strokeStyle="rgba(0,0,0,0.85)";
+    ctx.strokeText(ln, cv.width/2, y);
+    ctx.fillStyle=color; ctx.fillText(ln, cv.width/2, y);
+  });
+}
+function drawFrame(){
+  const W=cv.width,H=cv.height;
+  ctx.fillStyle="#000"; ctx.fillRect(0,0,W,H);
+  if(video.readyState>=2 && video.videoWidth){
+    const vw=video.videoWidth, vh=video.videoHeight;
+    ctx.save();
+    // peeche blur wala bada frame
+    ctx.filter="blur(28px) brightness(0.55) "+filterCss();
+    const bs=Math.max(W/vw,H/vh);
+    ctx.drawImage(video,(W-vw*bs)/2,(H-vh*bs)/2,vw*bs,vh*bs);
+    ctx.restore();
+    ctx.save();
+    ctx.filter=filterCss();
+    const s=Math.min(W/vw,H/vh);
+    const dw=vw*s, dh=vh*s;
+    ctx.drawImage(video,(W-dw)/2,(H-dh)/2,dw,dh);
+    ctx.restore();
+  } else {
+    ctx.fillStyle="#8b7bb8"; ctx.font="700 34px system-ui"; ctx.textAlign="center";
+    ctx.fillText("Video yaha dikhega", W/2, H/2);
+  }
+  const size=+$("textsize").value;
+  drawTextBlock($("hook").value, 120, size+8, "#fbbf24");
+  drawTextBlock($("captext").value, H-130, size, "#ffffff");
+}
+let rafOn=false;
+function loop(){ drawFrame(); if(!video.paused && !video.ended) requestAnimationFrame(loop); else rafOn=false; }
+video.addEventListener("play", ()=>{ if(!rafOn){ rafOn=true; requestAnimationFrame(loop);} });
+video.addEventListener("seeked", drawFrame);
+["hook","captext","textsize","bright","filter"].forEach(id=>$(id).addEventListener("input", drawFrame));
+
+/* ---------- preview + download ---------- */
+function clipRange(){ const s=+$("start").value; return {s, e:Math.min(videoDur, s+ +$("dur").value)}; }
+function previewClip(){
+  if(!videoDur) return;
+  const {s,e}=clipRange();
+  video.currentTime=s; video.playbackRate=+$("speed").value; video.muted=$("mute").checked;
+  video.play();
+  const stop=()=>{ if(video.currentTime>=e){ video.pause(); video.removeEventListener("timeupdate",stop);} };
+  video.addEventListener("timeupdate",stop);
+}
+$("previewBtn").addEventListener("click", previewClip);
+
+$("dlBtn").addEventListener("click", async ()=>{
+  if(recording || !videoDur) return;
+  if(!window.MediaRecorder || !cv.captureStream){
+    setStatus("⚠️ Is browser mein download nahi banega. Chrome browser mein ye page kholo.");
+    return;
+  }
+  const {s,e}=clipRange();
+  const mime = ["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9,opus","video/webm"]
+    .find(m=>{ try{return MediaRecorder.isTypeSupported(m);}catch(_){return false;} }) || "";
+  const stream = cv.captureStream(30);
+  video.muted = $("mute").checked;
+  if(!video.muted){
+    try{
+      const vs = video.captureStream ? video.captureStream() : (video.mozCaptureStream && video.mozCaptureStream());
+      if(vs) vs.getAudioTracks().forEach(t=>stream.addTrack(t));
+    }catch(_){ /* awaaz na mile to video hi banega */ }
+  }
+  const chunks=[];
+  const rec=new MediaRecorder(stream, mime?{mimeType:mime, videoBitsPerSecond:6000000}:undefined);
+  rec.ondataavailable=ev=>{ if(ev.data.size) chunks.push(ev.data); };
+  recording=true; $("dlBtn").disabled=true; $("dlBtn").textContent="⏳ Clip ban raha hai... page band mat karo";
+  setProg(2);
+  video.currentTime=s; video.playbackRate=+$("speed").value;
+  await new Promise(r=>{ const h=()=>{video.removeEventListener("seeked",h);r();}; video.addEventListener("seeked",h); setTimeout(r,800); });
+  rec.start(250);
+  await video.play().catch(()=>{});
+  const total=(e-s)/video.playbackRate, t0=performance.now();
+  await new Promise(resolve=>{
+    const iv=setInterval(()=>{
+      const done=(performance.now()-t0)/1000;
+      setProg(Math.min(99, Math.round(done/total*100)));
+      if(video.currentTime>=e || video.ended || done>total+2){ clearInterval(iv); resolve(); }
+    },200);
+  });
+  video.pause();
+  await new Promise(r=>{ rec.onstop=r; rec.stop(); });
+  const ext = (mime.includes("mp4")) ? "mp4" : "webm";
+  const blob=new Blob(chunks,{type:mime||"video/webm"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=fileName+"-clip-"+fmt(s).replace(":","m")+"s."+ext;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  recording=false; $("dlBtn").disabled=false; $("dlBtn").textContent="⬇️ Clip Download Karo";
+  setProg(null);
+  setStatus("✅ Clip download ho gaya! Ab neeche caption copy karke video ke saath lagao. 🚀");
+});
+
+/* ---------- caption / description / hashtags ---------- */
+const NICHE={
+  trend:{tags:["viral","trending","viralvideo","trend","explore","fyp","reels","shorts"],hooks:["RUKO! Ye moment miss mat karna 😱","Sab yahi dekh rahe hain 🔥","Aakhir mein jo hua, kisi ne socha nahi tha!"]},
+  funny:{tags:["funny","comedy","hasna","funnyvideo","memes","desicomedy","viral"],hooks:["Hasna mana hai, try karke dekho 😂","Pet pakad ke hasoge 🤣","Ye wala scene sabse best hai 😂"]},
+  gaming:{tags:["gaming","gameplay","gamer","esports","gamingclips","proplayer"],hooks:["Ye move dekh kar sab hairaan reh gaye 🎮","Last second mein kya hua! 🔥","Pro level gameplay dekho 👀"]},
+  music:{tags:["music","gaana","song","musicvideo","newmusic","singer"],hooks:["Ye awaaz dil ko chhu jayegi 🎵","Baar baar sunne wala gaana ❤️","Headphone lagakar suno 🎧"]},
+  motivation:{tags:["motivation","hausla","success","zindagi","positive","inspiration"],hooks:["Haar manne se pehle ye sun lo 💪","Sapna bada rakho, mehnat roz karo 🔥","Ye baat zindagi badal degi ✨"]},
+  news:{tags:["news","khabar","breakingnews","update","india","latestnews"],hooks:["Badi khabar aa gayi hai 📰","Ye jaankari sabko pata honi chahiye ⚠️","Poori baat video mein suno 👇"]},
+  food:{tags:["food","khana","foodie","recipe","streetfood","tasty"],hooks:["Muh mein paani aa jayega 🤤","Itna tasty, ek baar try karo 🍔","Ghar par aasani se banao 👩‍🍳"]},
+  travel:{tags:["travel","ghumna","trip","nature","beautifulplaces","wanderlust"],hooks:["Ye jagah dekh kar mann khush ho jayega ✈️","Ek baar yaha zaroor jana 🌄","Camera mein itna sundar, asal mein kaisa hoga! 😍"]}
+};
+function topicTags(topic){
+  return topic.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/)
+    .filter(w=>w.length>2).slice(0,4).map(w=>"#"+w);
+}
+function generate(){
+  const topic=($("topic").value||"ye video").trim();
+  const n=NICHE[$("niche").value];
+  const hook=n.hooks[variant % n.hooks.length];
+  const caps=[
+    hook+"\n"+topic+" — poora dekho, aakhir wala hissa sabse best hai! 🔥\nComment mein batao, tumhe kaisa laga? 👇",
+    topic+" 😱\n"+hook+"\nDost ko bhejo jise ye dekhna chahiye! 📲",
+    "Day ki sabse best clip ✨\n"+topic+"\n"+hook+"\nFollow karo roz aisi clip ke liye ❤️"
+  ];
+  const descs=[
+    topic+" ki sabse zor-daar clip. "+hook+"\n\nVideo pasand aaye to like karo, doston ke saath share karo aur comment mein apni raay batao. Roz nayi clip ke liye follow/subscribe kar lo! 🙏",
+    "Is clip mein dekho "+topic+". "+hook+"\n\nApna jawab comment mein likho. Share karna mat bhoolna! 🔥"
+  ];
+  const tags=[...new Set([...topicTags(topic), ...n.tags.map(t=>"#"+t), "#shorts","#reels","#viralshorts","#india"])];
+  $("outCaption").value=caps[variant % caps.length];
+  $("outDesc").value=descs[variant % descs.length];
+  $("outTags").value=tags.join(" ");
+  if(!$("hook").value) { $("hook").value=hook.replace(/\s*[😱🔥😂🤣🎮👀🎵❤️🎧💪✨📰⚠️🤤🍔👩‍🍳✈️🌄😍]\s*$/,""); drawFrame(); }
+}
+$("genBtn").addEventListener("click", ()=>{ variant=0; generate(); });
+$("againBtn").addEventListener("click", ()=>{ variant++; generate(); });
+document.querySelectorAll("[data-copy]").forEach(b=>{
+  b.addEventListener("click", async ()=>{
+    const t=$(b.dataset.copy);
+    if(!t.value){ generate(); }
+    try{ await navigator.clipboard.writeText(t.value); }
+    catch(_){ t.select(); document.execCommand("copy"); }
+    const old=b.textContent; b.textContent="✅ Copy ho gaya"; setTimeout(()=>b.textContent=old,1600);
+  });
+});
+drawFrame();
+</script>
+</body>
+</html>
